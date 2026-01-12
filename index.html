@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Add your favorite YouTube videos and let the roulette wheel decide what to watch next!">
+    <title>YouTube Video Roulette - Spin to Watch</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background-animation"></div>
+    
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Section 1: Link Input -->
+        <section id="input-section" class="section active">
+            <div class="content-card">
+                <h1 class="main-title">
+                    <span class="gradient-text">YouTube Roulette</span>
+                </h1>
+                <p class="subtitle">Add your favorite videos and let fate decide what to watch! 🎬</p>
+                
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <input 
+                            type="text" 
+                            id="video-input" 
+                            class="video-input" 
+                            placeholder="Paste YouTube URL here..."
+                            autocomplete="off"
+                        >
+                        <button id="add-btn" class="btn btn-add">
+                            <span class="btn-icon">+</span>
+                            Add
+                        </button>
+                    </div>
+                    <p id="error-message" class="error-message"></p>
+                </div>
+                
+                <div id="video-list" class="video-list"></div>
+                
+                <button id="next-btn" class="btn btn-primary btn-large" disabled>
+                    <span>Start Roulette</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </section>
+        
+        <!-- Section 2: Roulette -->
+        <section id="roulette-section" class="section">
+            <div class="content-card">
+                <h2 class="section-title">
+                    <span class="gradient-text">Spin the Wheel!</span>
+                </h2>
+                <p class="subtitle">Click the button to discover your next video</p>
+                
+                <div class="roulette-container">
+                    <canvas id="roulette-canvas" width="500" height="500"></canvas>
+                    <div class="roulette-pointer"></div>
+                </div>
+                
+                <div class="roulette-controls">
+                    <button id="roll-btn" class="btn btn-primary btn-large btn-roll">
+                        <span class="roll-text">🎲 ROLL</span>
+                    </button>
+                    <button id="back-to-input-btn" class="btn btn-secondary">
+                        ← Back to Videos
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 3: Video Player -->
+        <section id="player-section" class="section">
+            <div class="content-card player-card">
+                <h2 class="section-title">
+                    <span class="gradient-text">🎉 Winner!</span>
+                </h2>
+                
+                <div class="player-container">
+                    <div id="youtube-player"></div>
+                </div>
+                
+                <div class="player-controls">
+                    <button id="spin-again-btn" class="btn btn-primary btn-large">
+                        🎲 Spin Again
+                    </button>
+                    <button id="reset-btn" class="btn btn-secondary">
+                        ← Start Over
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- YouTube IFrame API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    
+    <!-- App Script -->
+    <script src="app.js"></script>
+</body>
+</html>
